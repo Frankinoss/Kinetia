@@ -22,6 +22,6 @@ export function startRouter(container, guard) {
         container.replaceChildren(build());
     }
 
-    window.addEvenetListener("hashchange", render);
+    window.addEventListener("hashchange", render);
     render();
 }
