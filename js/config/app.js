@@ -2,7 +2,7 @@
 export const STORAGE_KEY = "kinetia:v1.0.0";
 
 // Stato iniziale di un nuovo utente.
-export const INITIAL_STATE = {
+export const DEFAULT_STATE = {
     disclaimerAccepted: false,
     coins : 0,
     level: 1,
