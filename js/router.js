@@ -18,8 +18,8 @@ export function startRouter(container, guard) {
             location.replace; //aggiorna l'indirizzo e fa ripartire render()
             return;
         }
-        const build =routes[name] || routes..home;
-        container.replaseChildren(build());
+        const build =routes[name] || routes.home;
+        container.replaceChildren(build());
     }
 
     window.addEvenetListener("hashchange", render);
