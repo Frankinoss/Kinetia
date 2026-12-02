@@ -2,7 +2,7 @@
 //come la navigazione in incognito. In questo caso l'app continua a funzionare ma senza salvataggio.
 
 
-import {STORAGE_KEY, DEFAULT_STATE} from "./app.js";
+import {STORAGE_KEY, DEFAULT_STATE} from "./config/app.js";
 
 let state = load();
 
