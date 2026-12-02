@@ -2,7 +2,7 @@ import {registerScreen, startRouter } from "./router.js";
 import {renderDisclaimer} from "./screens/disclaimer.js";
 import {renderHome} from "./screens/home.js";
 import {renderSettings} from "./screens/settings.js";
-import {getState} from "./settings.js";
+import {getState} from "./storage.js";
 
 registerScreen("disclaimer", renderDisclaimer);
 registerScreen("home", renderHome);
