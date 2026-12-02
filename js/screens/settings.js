@@ -17,7 +17,7 @@ export function renderSettings() {
             navigate("disclaimer"); //senza dati, l'avvertenza va riaccettata
         }
     });
-    screen,querySelector("#back").addEventListener("click", () => navigate("home"));
+    screen.querySelector("#back").addEventListener("click", () => navigate("home"));
 
     return screen;
 }
