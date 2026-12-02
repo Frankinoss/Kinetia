@@ -4,7 +4,7 @@
 
 import {STORAGE_KEY, DEFAULT_STATE} from "./app.js";
 
-let state = lodad();
+let state = load();
 
 function load () {
     try {
