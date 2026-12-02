@@ -14,10 +14,7 @@ export function startRouter(container, guard) {
         const requested = location.hash.slice(1) ||  "home";
         const name = guard ? guard(requested) : requested;
 
-        if (name !== requested || !location.hash) {
-            location.replace; //aggiorna l'indirizzo e fa ripartire render()
-            return;
-        }
+       location.replace("#" + name); //per evitare che l'utente possa tornare indietro con il pulsante del browser
         const build =routes[name] || routes.home;
         container.replaceChildren(build());
     }
