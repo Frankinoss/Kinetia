@@ -4,7 +4,7 @@
 export function html(markup) {
     //Crea un elemento <template>, un contenitore speciale che esiste in memoria ma non compare nella pagina. Serve come area di lavoro.
     const template = document.createElement("template");
-    template.innterHTML = markup.trim();
+    template.innerHTML = markup.trim();
     //Restituisce il primo elemento trovato dentro il contenitore, pronto per essere usato.
     return template.content.firstElementChild;
 }
