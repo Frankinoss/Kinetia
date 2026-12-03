@@ -10,3 +10,8 @@ export const DEFAULT_STATE = {
     unlockedStage: 1,
 };
 
+//true = mostra i pulsanti di prova (simula risultati). 
+//METTERE false PRIMA DELLA DEMO.
+
+export const DEV_MODE = true;
+

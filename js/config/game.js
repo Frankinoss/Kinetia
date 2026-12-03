@@ -25,3 +25,6 @@ export const XP_THRESHOLDS = [0, 100, 250, 450, 700, 1000, 1400, 1900];
 
 //Monete per ogni risposta corretta nei quiz
 export const QUIZ_COINS_PER_CORRECT = 5;
+
+//Numero di tappe del percorso nel prototipo.
+export const PATH_LENGTH = 10;
