@@ -1,7 +1,7 @@
 import { getState, updateState } from "../storage.js";
 import  {
     totalScore, isStagePassed, coinsForStage, xpForScore, levelFromXp, coinsForQuiz, }
-    from ".rules.js";
+    from "./rules.js";
 
 //Da chiamare a fine tappa con i punteggi (0-100) di ogni ripetizione. 
 //Aggiorna lo stato salvato e restituisce un riepilogo per la schermata.

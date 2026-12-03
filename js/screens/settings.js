@@ -1,5 +1,5 @@
 import {html} from "../utils/dom.js";
-import {getState} from "../storage.js";
+import {getState, resetState} from "../storage.js";
 import {navigate} from "../router.js";
 
 export function renderSettings() {

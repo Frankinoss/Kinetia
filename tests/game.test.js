@@ -20,7 +20,7 @@ function test(name, fn) {
 }
 
 function equal(actual, expected) {
-    if (actual !== expected) throw new Error('atteso${expected}, ottenuto ${actual}');
+    if (actual !== expected) throw new Error(`atteso${expected}, ottenuto ${actual}`);
 }
 
 function rulesTests() {

@@ -9,7 +9,7 @@ export const MAX_LEVEL = XP_THRESHOLDS.length;
 //valori numerici non ignorati.
 export function totalScore(repScores) {
     return repScores.reduce((sum, s) => {
-        if (typeof s !== "number" || Number.isNan(s)) return sum;
+        if (typeof s !== "number" || Number.isNaN(s)) return sum;
         return sum + Math.min(100,Math.max(0, s));
     }, 0);
 }

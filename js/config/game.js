@@ -9,7 +9,10 @@ export const BOSS_EVERY = 5;
 
 export const STAGE_RULE = {minScore: 400, coinsPer100Points: 5 };
 
-//Regola delle tappe boss 
+//Regola delle tappe boss
+export const BOSS_RULE = {minScore: 600, coinsPer100Points: 10};
+
+ //Eccezioni per singola tappa: sovrascrivono solo i campi indicati.
 export const STAGE_OVERRIDES = {
     2: {minScore: 450 },
 };
