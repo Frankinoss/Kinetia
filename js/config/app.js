@@ -6,5 +6,7 @@ export const DEFAULT_STATE = {
     disclaimerAccepted: false,
     coins : 0,
     level: 1,
+    xp: 0,
+    unlockedStage: 1,
 };
 
