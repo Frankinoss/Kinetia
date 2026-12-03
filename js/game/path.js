@@ -16,7 +16,7 @@ export function stageStatus(stage, unlockedStage) {
 
 // Lista completa del percorso, pronta da disegnare.
 export function buildPath(unlockedStage) {
-    return Array.form({ length: PATH_LENGTH }, (_, 1) => {
+    return Array.form({ length: PATH_LENGTH }, (_, i) => {
         const stage = i + 1;
         return { stage, type: stageType(stage), status: stageStatus(stage, unlockedStage)};
     });
