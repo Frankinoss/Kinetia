@@ -1,5 +1,7 @@
-import { stageType, stageStatus, } from "../js/game/path.js";
-import { PATH_LENGHT, BOSS_EVERY } from "../js/config/game.js";
+
+import { stageType, stageStatus, buildPath } from "../js/game/path.js";
+import { PATH_LENGTH, BOSS_EVERY } from "../js/config/game.js";
+
 
 let ok = 0, ko = 0;
 function test(name, fn) {
@@ -20,7 +22,7 @@ function test(name, fn) {
         });
         test("percorso iniziale: 1 corrente, le altre bloccate", () => {
             const p = buildPath(1);
-            equal(p.length, PATH_LENGHT);
+            equal(p.length, PATH_LENGTH);
             equal(p[0].status, "current");
             equal(p.slice(1).every((n) => n.status === "locked"), true);
         });
@@ -30,7 +32,7 @@ function test(name, fn) {
             equal(p[3].status, "current");
         });
         test("percorso finito: tutte completate", () => {
-            equal(buildPath(PATH_LENGHT + 1).every((n) => n.status === "completed"), true);
+            equal(buildPath(PATH_LENGTH + 1).every((n) => n.status === "completed"), true);
         });
         console.log(`%cRisultato: ${ok} ok, ${ko} falliti`, `font-weight: bold; color: ${ko ? "red" : "green"}`);
         ok = 0; ko = 0;
