@@ -51,7 +51,7 @@ export function renderHome() {
     const node = e.target.closest("node");
     if (node && !node.disabled) navigate("stage/" + node.dataset.stage);
   });
-  screen.querySelector("#settigs").addEventListener("click", () => navigate("settings"));
+  screen.querySelector("#settings").addEventListener("click", () => navigate("settings"));
 
   return screen;
 }
