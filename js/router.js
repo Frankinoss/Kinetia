@@ -9,6 +9,8 @@ export function navigate(path) {
 }
 
 //guard(name) può restituire un'altra schermata (es. "disclaimer").
+let leave = null; //funzione di pulizia della schermata attuale
+
 export function startRouter(container, guard) {
     function render() {
         //"#stage/3" -> nome "stage", parametri ["3"]
@@ -21,8 +23,12 @@ export function startRouter(container, guard) {
             return;
         }
 
+        if (leave) { leave(); leave = null; } //pulizia della schermata che si lascia
+
         const build = routes[name] || routes.home;
-        container.replaceChildren(build(...params)); //i parametri arrivano alla schermata
+        const screen = build(...params)
+        container.replaceChildren(screen); //i parametri arrivano alla schermata
+        leave = typeof screen.onLeave === "function" ? screen.onLeave : null;    
     }
 
     window.addEventListener("hashchange", render);
