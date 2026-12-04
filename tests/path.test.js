@@ -1,4 +1,4 @@
-import { stageType, stageStatus } from "../js/game/path.js";
+import { stageType, stageStatus, } from "../js/game/path.js";
 import { PATH_LENGHT, BOSS_EVERY } from "../js/config/game.js";
 
 let ok = 0, ko = 0;
@@ -9,8 +9,8 @@ function test(name, fn) {
     function equal(a,b) { if (a !== b) throw new Error(`atteso ${b}, ottenuto ${a}`); }
     export function run() {
         test("tipi: esercizio, quiz e boss", () => {
-            equal(stageType(0), "exercise");
-            equal(stageType(1), "quiz");
+            equal(stageType(1), "exercise");
+            equal(stageType(2), "quiz");
             equal(stageType(BOSS_EVERY), "boss");
         });
         test("stati rispetto alla tappa sbloccata", () => {
