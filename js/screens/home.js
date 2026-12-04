@@ -49,7 +49,7 @@ export function renderHome() {
   //Un solo ascoltatore per tutti i nodi (delegazione degli eventi).
   screen.querySelector(".path").addEventListener("click", (e) => {
     const node = e.target.closest("node");
-    if (node && !node.disabled) navigate("stage/" + node.dataset.stage)""
+    if (node && !node.disabled) navigate("stage/" + node.dataset.stage);
   });
   screen.querySelector("#settigs").addEventListener("click", () => navigate("settings"));
 
