@@ -9,7 +9,7 @@ export function navigate(path) {
 }
 
 //guard(name) può restituire un'altra schermata (es. "disclaimer").
-export function startRouter(cointainer, guard) {
+export function startRouter(container, guard) {
     function render() {
         //"#stage/3" -> nome "stage", parametri ["3"]
         const raw = location.hash.slice(1) || "home";
