@@ -22,7 +22,7 @@ export function startRouter(container, guard) {
         }
 
         const build = routes[name] || routes.home;
-        cointainer.replaceChildren(build(...params)); //i parametri arrivano alla schermata
+        container.replaceChildren(build(...params)); //i parametri arrivano alla schermata
     }
 
     window.addEventListener("hashchange", render);
