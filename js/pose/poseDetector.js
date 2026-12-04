@@ -1,4 +1,4 @@
-import { POSE_CONFIG } from "../config/pose";
+import { POSE_CONFIG } from "../config/pose.js";
 
 export const POSE_LOAD_ERROR = 
     "Non riesco a caricare il riconoscimento della posa. Controlla la connessione ad internet e riprova.";
