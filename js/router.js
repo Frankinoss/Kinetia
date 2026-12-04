@@ -1,22 +1,28 @@
-const routes = {} //nome schermata -> funzione che la costruisce
+const routes = {}; //nome schermata -> funzinoe che la costruisce
 
 export function registerScreen(name, renderFn) {
     routes[name] = renderFn;
 }
 
-export function navigate(name) {
-    location.hash = "#" + name;
+export function navigate(path) {
+    location.hash = "#" + path;
 }
 
-//guard(name) può restituire un'altra schermata da visualizzare al posto di name, oppure null per non fare nulla
-export function startRouter(container, guard) {
+//guard(name) può restituire un'altra schermata (es. "disclaimer").
+export function startRouter(cointainer, guard) {
     function render() {
-        const requested = location.hash.slice(1) ||  "home";
+        //"#stage/3" -> nome "stage", parametri ["3"]
+        const raw = location.hash.slice(1) || "home";
+        const [requested, ...params] = raw.split("/");
         const name = guard ? guard(requested) : requested;
 
-       location.replace("#" + name); //per evitare che l'utente possa tornare indietro con il pulsante del browser
-        const build =routes[name] || routes.home;
-        container.replaceChildren(build());
+        if (name !== requested || !location.hash) {
+            location.replace("#" + name); //aggiorna l'indirizzo e fa riparitre render().
+            return;
+        }
+
+        const build = routes[name] || routes.home;
+        cointainer.replaceChildren(build(...params)); //i parametri arrivano alla schermata
     }
 
     window.addEventListener("hashchange", render);
