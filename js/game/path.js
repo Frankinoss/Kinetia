@@ -1,4 +1,4 @@
-import { PATH_LENGTH } from "../config/game";
+import { PATH_LENGTH } from "../config/game.js";
 import { isBossStage} from "./rules.js";
 
 // TIpo di tappa: boss se previsto, altrimenti esercizio (dispari) e quiz (pari) alternati.
