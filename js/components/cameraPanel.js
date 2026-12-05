@@ -30,7 +30,7 @@ export function createCameraPanel() {
     </div>
   `);
 
-  const instrucions = panel.querySelector("#instructions");
+  const instructions = panel.querySelector("#instructions");
   const videoBox = panel.querySelector("#videoBox");
   const video = panel.querySelector("#video");
   const errorEl = panel.querySelector("#error");
