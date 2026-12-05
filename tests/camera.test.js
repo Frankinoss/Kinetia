@@ -31,7 +31,7 @@ export async function run() {
 
     await test ("senza fotocamera disponibile startCamera segnala 'unsupported' ", async () => {
         //simuliamo un broswer senza mediaDevices (come su http:// non sicuro).
-        Object.defineProperties(navigator, "mediaDevices", { value: undefined, configurable: true });
+        Object.defineProperty(navigator, "mediaDevices", { value: undefined, configurable: true });
         let name = null;
         try { await startCamera({}); } catch (e) { name = e.name; }
         finally { delete navigator.mediaDevices; } //ripristina il comportamento normale 
