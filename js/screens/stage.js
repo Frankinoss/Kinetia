@@ -43,7 +43,7 @@ const devButtons = DEV_MODE
     screen.onLeave = cameraPanel.onLeave; //il router spegne la fotocamera quando esci
   }
 
-  const result = screen.quesrySelector("#result");
+  const result = screen.querySelector("#result");
 
   function simulate(repScore) {
     const r = completeStage(stage, Array(10).fill(repScore)); //10 ripetizioni uguali
@@ -56,7 +56,7 @@ const devButtons = DEV_MODE
     screen.querySelector("#win").addEventListener("click", () => simulate(90));
     screen.querySelector("#lose").addEventListener("click", () => simulate(10));
   }
-  screen.querySelector("#back").addEventListener("click", () => navigate=("home"));
+  screen.querySelector("#back").addEventListener("click", () => navigate("home"));
   
   return screen;
 
