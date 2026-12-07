@@ -1,6 +1,6 @@
 //Logica pura. 
 //MediaPipe restituisce 33 punti numerati. Qui diamo un nome a quelli che ci servono.
-export const LANDMARKs = {
+export const LANDMARKS = {
     LEFT_SHOULDER: 11, RIGHT_SHOULDER:12,
     LEFT_HIP: 23, RIGHT_HIP: 24,
     LEFT_KNEE: 25, RIGHT_KNEE: 26,
