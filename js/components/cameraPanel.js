@@ -1,6 +1,9 @@
 import {html } from "../utils/dom.js"
 import { startCamera, stopCamera } from "../camera/camera.js";
 import { classifyCameraError, CAMERA_ERRORS } from "../camera/errors.js";
+import { createPoseTracker } from "../pose/poseTracker.js";
+import { POSE_LOAD_ERROR } from "../pose/poseDetector.js";
+import { DEV_MODE } from "../config/app.js";
 
 const BUTTON_LABELS = {
     idle: "Attiva la fotocamera",
@@ -97,12 +100,11 @@ export function createCameraPanel({ onPose } = {}) {
         const s = await startCamera(video);
         if (!alive) { stopCamera(s, video); return;} //l'utente è già uscito mentre aspettavamo
         stream = s;
-
     //Se il flusso si interrompe da solo (permesso revocato, app in conflitto)...
     s.getVideoTracks()[0].addEventListener("ended", () => {
         if (alive && current === "active") {
         stop();
-        show("error", CAMERA_ERRORS.unkown);
+        show("error", CAMERA_ERRORS.unknown);
     }
 });
 show("active");
