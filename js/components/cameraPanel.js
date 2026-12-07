@@ -10,7 +10,7 @@ const BUTTON_LABELS = {
 };
 
 //Restituisce un elemento HTML con la proprietà .onLeave da richiamare quando si lascia la schemrata.
-export function createCameraPanel() {
+export function createCameraPanel({ onPose } = {}) {
   const panel = html(`
     <div class="camera-panel">
       <div id="instructions">
@@ -24,7 +24,10 @@ export function createCameraPanel() {
       </div>
       <div class="video-box" id="videoBox" hidden>
         <video id="video" playsinline muted autoplay></video>
+        <canvas id="overlay"></canvas>
       </div>
+      <p class="status" id="status" role="status" hidden></p>
+      <p class="dev-info" id="devInfo" hidden></p>
       <p class="error" id="error" role="alert" hidden></p>
       <button class="btn" id="toggle"></button>
     </div>
@@ -33,12 +36,21 @@ export function createCameraPanel() {
   const instructions = panel.querySelector("#instructions");
   const videoBox = panel.querySelector("#videoBox");
   const video = panel.querySelector("#video");
+  const canvas = panel.querySelector("#overlay");
+  const statusEl = panel.querySelector("#status");
+  const devInfo = panel.querySelector("#devInfo");
   const errorEl = panel.querySelector("#error");
   const button = panel.querySelector("#toggle");
 
-  let stream = null;         //il flusso video attivo
+  let stream = null;  
+  let tracker = null;        // riconoscimento della posa attivo       //il flusso video attivo
   let alive = true;          //diventa false quando l'utente lascia la schermata
   let current = "idle";      //idle | starting | active | error
+
+  function setStatus(text) {
+    statusEl.hidden = !text;
+    statusEl.textContent = text;
+  }
 
   //Un'unica funzinoe decide cosa si vede in ogni stato.
    function show(state, message = "") {
@@ -49,6 +61,34 @@ export function createCameraPanel() {
     errorEl.textContent = state === "error" ? message : "";
     button.disabled = state === "starting";
     button.textContent = BUTTON_LABELS[state];
+    if (state !== "active") { setStatus(""); devInfo.hidden = true; }
+  }
+
+   // Chiamata a ogni fotogramma elaborato.
+  function handleResult({ points, fps }) {
+    if (DEV_MODE) {
+      const reliable = points ? points.filter(Boolean).length : 0;
+      devInfo.hidden = false;
+      devInfo.textContent = `FPS ${fps} · punti affidabili ${reliable}/33`;
+    }
+    onPose?.({ points, aspect: video.videoWidth / video.videoHeight });
+  }
+
+   async function startTracking() {
+    setStatus("Carico il riconoscimento della posa… (la prima volta può richiedere qualche secondo)");
+    tracker = createPoseTracker({
+      video,
+      canvas,
+      onResult: handleResult,
+      onError: () => setStatus(POSE_LOAD_ERROR),
+    });
+    try {
+      await tracker.start();
+      if (alive) setStatus("");
+    } catch {
+      // Il modello non si è caricato: l'anteprima video continua a funzionare.
+      if (alive) setStatus(POSE_LOAD_ERROR);
+    }
   }
 
   async function start() {
@@ -61,18 +101,21 @@ export function createCameraPanel() {
     //Se il flusso si interrompe da solo (permesso revocato, app in conflitto)...
     s.getVideoTracks()[0].addEventListener("ended", () => {
         if (alive && current === "active") {
-        stopCamera(stream, video);
-        stream = null;
+        stop();
         show("error", CAMERA_ERRORS.unkown);
     }
 });
 show("active");
+ startTracking(); // il riconoscimento parte dopo che il video è attivo
   } catch (error) {
     if (alive) show("error", CAMERA_ERRORS[classifyCameraError(error)]);
   }
 }
 
+// Ferma sia il riconoscimento sia la fotocamera.
 function stop() {
+    tracker?.stop();
+    tracker = null;
     stopCamera(stream,video);
     stream = null;
 }
