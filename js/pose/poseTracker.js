@@ -46,7 +46,7 @@ export function createPoseTracker({ video, canvas, onResult, onError}) {
         frameId = requestAnimationFrame(() => loop(detector)); //prossimo fotogramma
     }
 
-    function sto() {
+    function stop() {
         running = false; cancelAnimationFrame(frameId);
         drawSkeleton(canvas, null); //cancella lo scheletro
     }
