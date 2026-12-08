@@ -13,7 +13,7 @@ const BUTTON_LABELS = {
 };
 
 //Restituisce un elemento HTML con la proprietà .onLeave da richiamare quando si lascia la schemrata.
-export function createCameraPanel({ onPose } = {}) {
+export function createCameraPanel({ onPose, onReady, onStop } = {}) {
   const panel = html(`
     <div class="camera-panel">
       <div id="instructions">
@@ -87,7 +87,11 @@ export function createCameraPanel({ onPose } = {}) {
     });
     try {
       await tracker.start();
-      if (alive) setStatus("");
+      // Solo se la fotocamera è ancora attiva (l'utente potrebbe averla fermata)
+      if (alive && current === "active") {
+        setStatus("");
+        onReady?.(); // fotocamera e modello sono pronti 
+      } 
     } catch {
       // Il modello non si è caricato: l'anteprima video continua a funzionare.
       if (alive) setStatus(POSE_LOAD_ERROR);
@@ -123,9 +127,12 @@ function stop() {
 }
 
 button.addEventListener("click", () => {
-    if (current === "active") { stop(); show ("idle"); }
+    if (current === "active") { stop(); show ("idle"); onStop?.(); }
     else start();           //dal clic parte la richiesta di permesso
 });
+
+// Spegne la fotocamera da codice, senza che l'utente prema il pulsante (usato a fine sessione).
+panel.stopCamera = () => { stop(); show("idle"); };
 
 panel.onLeave = () => {alive = false; stop(); };
 
