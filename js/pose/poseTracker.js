@@ -31,7 +31,7 @@ export function createPoseTracker({ video, canvas, onResult, onError}) {
             try {
                 const now = performance.now();
                 const raw = detector.detect(video, now);
-                const points = raaw ? filterReliable(raw, POSE_CONFIG.minConfidence) : null;
+                const points = raw ? filterReliable(raw, POSE_CONFIG.minConfidence) : null;
                 drawSkeleton(canvas, points);
 
                 frameTimes.push(now);

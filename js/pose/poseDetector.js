@@ -21,7 +21,7 @@ async function createDetector(){
     const vision = await FilesetResolver.forVisionTasks(POSE_CONFIG.wasmUrl);
 
     const option = (delegate) => ({
-        baseOptions: {modelAssethPath: POSE_CONFIG.modelUrl, delegate },
+        baseOptions: {modelAssetPath: POSE_CONFIG.modelUrl, delegate },
         runningMode: "VIDEO", //modalità per flussi video
         numPoses: 1,          //una sola persona.
     });
