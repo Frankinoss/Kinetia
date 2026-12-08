@@ -17,11 +17,11 @@ export function loadPoseDetector() {
 
 async function createDetector(){
     //La libreria viene scaricata solo ora (import dinamico), non all'avvio dell'app.
-    const {FilestResolver, PoseLandmarker } = await import(POSE_CONFIG.libraryUrl);
-    const vision = await FilestResolver.forVisionTasks(POSE_CONFIG.wasmUrl);
+    const {FilesetResolver, PoseLandmarker } = await import(POSE_CONFIG.libraryUrl);
+    const vision = await FilesetResolver.forVisionTasks(POSE_CONFIG.wasmUrl);
 
     const option = (delegate) => ({
-        baseOption: {modelAssethPath: POSE_CONFIG.modelUrl, delegate },
+        baseOptions: {modelAssethPath: POSE_CONFIG.modelUrl, delegate },
         runningMode: "VIDEO", //modalità per flussi video
         numPoses: 1,          //una sola persona.
     });

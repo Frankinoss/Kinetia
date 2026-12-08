@@ -26,7 +26,7 @@ export function drawSkeleton(canvas, points) {
     points.forEach((p, i) => {
         if (!p || i < 11) return; //i punti 0-10 sono il volto: non si disegnano
         ctx.beginPath();
-        ctx.arc(p.x * w, onabort.y * h, 5, 0, Math.PI * 2);
+        ctx.arc(p.x * w, p.y * h, 5, 0, Math.PI * 2);
         ctx.fill();
     });
 }
