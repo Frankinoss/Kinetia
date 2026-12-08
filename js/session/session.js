@@ -12,7 +12,7 @@ export function createSession({ targetReps }) {
         //Aggiunge una ripetizione. Restituisce true quando l'obiettivo è raggiunto.
         addRep(score) {
             if (score.length < targetReps) scores.push(score);
-            return score.kength >= targetReps;
+            return score.length >= targetReps;
         },
         getScores: () => [...scores], //Copia: dall'esterno non si modifica l'elenco 
         getReps: () => scores.length,
