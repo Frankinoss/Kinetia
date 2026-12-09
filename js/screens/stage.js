@@ -6,8 +6,9 @@ import { stageType } from "../game/path.js";
 import { PATH_LENGTH } from "../config/game.js";
 import { DEV_MODE } from "../config/app.js";
 import { renderExercise } from "./exercise.js";
+import { renderQuiz } from "./quiz.js";
 
-const TITLES = { quiz: "Quiz sull'alimentazione", boss: "Sfida boss" };
+const TITLES = { boss: "Sfida boss" };
 
 export function renderStage(stageParam) {
   const stage = Number(stageParam);
@@ -21,8 +22,9 @@ export function renderStage(stageParam) {
 
   const type = stageType(stage);
   if (type === "exercise") return renderExercise(stage); // sessione vera (Step 7)
+  if (type === "quiz") return renderQuiz(stage);         // quiz vero (Step 8)
 
-  // Quiz e boss: segnaposto fino agli Step 8 e 9.
+  // Boss: segnaposto fino allo Step 9.
   const devButtons = DEV_MODE
     ? `<button class="btn" id="win">Simula tappa superata (test)</button>
        <button class="btn btn-danger" id="lose">Simula tappa fallita (test)</button>`
