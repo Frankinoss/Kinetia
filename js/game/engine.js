@@ -3,6 +3,7 @@ import {
   totalScore, isStagePassed, coinsForStage, xpForScore, levelFromXp, coinsForQuiz,
 } from "./rules.js";
 import { QUIZ_CONFIG } from "../config/quiz.js";
+import { BOSS_CONFIG } from "../config/boss.js";
 
 // Parte comune: applica un risultato allo stato salvato e restituisce il riepilogo.
 function applyProgress(stage, { passed, coins, xpGained }) {
@@ -50,4 +51,18 @@ export function addQuizCoins(correctAnswers) {
   const coins = coinsForQuiz(correctAnswers);
   updateState({ coins: getState().coins + coins });
   return coins;
+}
+
+// Fine di una tappa boss. Si supera solo sconfiggendo il boss.
+// Monete: per le risposte corrette del quiz + bonus vittoria. XP : in base alla prestazione + bonus vittoria.
+export function completeBossStage(stage, { defeated, repScores, correct }) {
+  const performance = totalScore(repScores) + correct * 100;
+  return {
+    defeated,
+    ...applyProgress(stage, {
+      passed: defeated,
+      coins: coinsForQuiz(correct) + (defeated ? BOSS_CONFIG.victoryCoins : 0),
+      xpGained: xpForScore(performance) + (defeated ? BOSS_CONFIG.victoryXp : 0),
+    }),
+  };
 }
