@@ -1,0 +1,145 @@
+// Fonti istituzionali su cui si basano le domande.
+export const QUIZ_SOURCES = {
+  oms: {
+    name: "OMS – Healthy diet (scheda informativa)",
+    url: "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
+  },
+  crea: {
+    name: "CREA – Linee guida per una sana alimentazione, revisione 2018",
+    url: "https://www.crea.gov.it/web/alimenti-e-nutrizione/-/linee-guida-per-una-sana-alimentazione-2018",
+  },
+  iss: {
+    name: "ISS Progetto Cuore – brochure sull'alimentazione (basata sulle Linee guida CREA 2018)",
+    url: "https://www.cuore.iss.it/prevenzione/pdf/brochure-alimentazione.pdf",
+  },
+};
+
+// Formato: { id, text, options: [corretta, errata, errata, errata], explanation, source }
+export const QUIZ_QUESTIONS = [
+  {
+    id: "q01",
+    text: "Quanta frutta e verdura è consigliato mangiare ogni giorno a un adulto?",
+    options: ["Almeno 400 g (circa 5 porzioni)", "Circa 100 g (1 porzione)", "Circa 200 g (2 porzioni)", "Non esiste una raccomandazione"],
+    explanation: "L'OMS raccomanda almeno 400 g al giorno, cioè circa cinque porzioni da 80 g.",
+    source: "oms",
+  },
+  {
+    id: "q02",
+    text: "Le patate contano come verdura nelle 5 porzioni giornaliere?",
+    options: ["No: patate e altre radici amidacee non sono incluse", "Sì, come qualsiasi altra verdura", "Sì, ma solo se cotte al forno", "Solo le patate dolci"],
+    explanation: "Secondo l'OMS patate, patate dolci, manioca e altre radici amidacee non si contano tra frutta e verdura.",
+    source: "oms",
+  },
+  {
+    id: "q03",
+    text: "Qual è il limite massimo di sale al giorno per un adulto secondo l'OMS?",
+    options: ["Meno di 5 g (circa un cucchiaino)", "Meno di 10 g", "Meno di 15 g", "Meno di 20 g"],
+    explanation: "L'OMS indica meno di 5 g di sale al giorno, equivalenti a meno di 2 g di sodio. Molte persone ne consumano il doppio.",
+    source: "oms",
+  },
+  {
+    id: "q04",
+    text: "Quanta energia giornaliera dovrebbe arrivare al massimo dagli zuccheri liberi?",
+    options: ["Meno del 10%", "Meno del 25%", "Meno del 40%", "Non c'è un limite consigliato"],
+    explanation: "L'OMS consiglia meno del 10% dell'energia; scendere sotto il 5% dà ulteriori benefici. Gli zuccheri liberi sono quelli aggiunti agli alimenti, più quelli di miele, sciroppi e succhi di frutta.",
+    source: "oms",
+  },
+  {
+    id: "q05",
+    text: "Cosa si può dire di un succo di frutta senza zuccheri aggiunti?",
+    options: ["Contiene comunque zuccheri liberi, da limitare", "Non contiene zuccheri", "Vale come una porzione di frutta fresca", "Si può bere senza limiti"],
+    explanation: "Anche senza zuccheri aggiunti, il succo contiene quantità significative di zuccheri liberi: l'OMS ne raccomanda un consumo limitato.",
+    source: "oms",
+  },
+  {
+    id: "q06",
+    text: "Quanta energia al massimo dovrebbe arrivare dai grassi saturi?",
+    options: ["Meno del 10%", "Meno del 30%", "Meno del 50%", "Non c'è un limite consigliato"],
+    explanation: "I grassi saturi dovrebbero essere meno del 10% dell'energia. Si trovano in carne, burro, olio di palma e di cocco.",
+    source: "oms",
+  },
+  {
+    id: "q07",
+    text: "Cosa raccomanda l'OMS sui grassi trans prodotti industrialmente?",
+    options: ["Evitarli: non fanno parte di una dieta sana", "Preferirli ai grassi saturi", "Consumarli ogni giorno", "Non c'è alcuna raccomandazione"],
+    explanation: "Per l'OMS i grassi trans industriali vanno evitati; in ogni caso i grassi trans dovrebbero essere meno dell'1% dell'energia.",
+    source: "oms",
+  },
+  {
+    id: "q08",
+    text: "Per ridurre i grassi saturi, con cosa conviene sostituire il burro?",
+    options: ["Un olio vegetale ricco di grassi insaturi, come l'olio d'oliva", "Lo strutto", "L'olio di cocco", "La panna"],
+    explanation: "L'OMS consiglia di sostituire i grassi saturi con grassi insaturi di origine vegetale. Burro, olio di palma e olio di cocco sono invece fonti di grassi saturi.",
+    source: "oms",
+  },
+  {
+    id: "q09",
+    text: "Perché si consiglia di preferire i cereali integrali?",
+    options: ["Apportano più fibra", "Non contengono carboidrati", "Contengono più zuccheri semplici", "Hanno sempre meno calorie di qualsiasi altro alimento"],
+    explanation: "Le Linee guida CREA consigliano i cereali integrali per aumentare l'apporto di fibra e per il loro effetto protettivo sulla salute.",
+    source: "crea",
+  },
+  {
+    id: "q10",
+    text: "I legumi (lenticchie, ceci, fagioli, piselli) sono una buona fonte di…",
+    options: ["Proteine vegetali e fibra", "Solo zuccheri semplici", "Solo grassi saturi", "Vitamina B12 in quantità elevata"],
+    explanation: "I legumi apportano proteine di origine vegetale e fibra e sono un'alternativa agli alimenti di origine animale.",
+    source: "crea",
+  },
+  {
+    id: "q11",
+    text: "Quale bevanda è la scelta migliore per dissetarsi ogni giorno?",
+    options: ["L'acqua", "Le bibite gassate zuccherate", "Le bevande energetiche", "I succhi di frutta"],
+    explanation: "Le indicazioni ISS e CREA consigliano di bere acqua e di limitare il più possibile le bevande zuccherate o gassate.",
+    source: "iss",
+  },
+  {
+    id: "q12",
+    text: "Se si usa il sale da cucina, quale scelta indica l'OMS?",
+    options: ["Sale iodato, in quantità limitata", "Qualsiasi sale, senza limiti", "Sale marino, perché non fa alzare la pressione", "Nessun tipo di sale, mai"],
+    explanation: "L'OMS consiglia di limitare il sale (meno di 5 g al giorno) e di usare sale iodato.",
+    source: "oms",
+  },
+  {
+    id: "q13",
+    text: "Un consumo elevato di sale aumenta soprattutto il rischio di…",
+    options: ["Ipertensione e malattie cardiovascolari", "Carenza di vitamina C", "Anemia", "Allergie stagionali"],
+    explanation: "Troppo sale fa aumentare la pressione arteriosa, e questo accresce il rischio di infarto, malattie del cuore e ictus.",
+    source: "oms",
+  },
+  {
+    id: "q14",
+    text: "Quale spuntino è più in linea con le raccomandazioni dell'OMS?",
+    options: ["Frutta fresca o verdura cruda", "Una merendina confezionata", "Patatine in busta", "Una bibita zuccherata"],
+    explanation: "L'OMS suggerisce di mangiare frutta fresca e verdura cruda come spuntino al posto degli snack zuccherati.",
+    source: "oms",
+  },
+  {
+    id: "q15",
+    text: "La frutta e la verdura surgelate o in scatola vanno bene se…",
+    options: ["non hanno zuccheri aggiunti né un eccesso di sodio", "sono sempre più sane di quelle fresche", "sono fritte o impanate", "sono state cotte a lungo"],
+    explanation: "L'OMS indica che anche surgelati e conserve sono buone scelte, purché senza zuccheri aggiunti e senza eccesso di sodio.",
+    source: "oms",
+  },
+  {
+    id: "q16",
+    text: "Come conviene suddividere l'alimentazione nell'arco della giornata?",
+    options: ["Tre pasti principali e due spuntini", "Un unico pasto abbondante la sera", "Solo spuntini durante il giorno", "Saltando la colazione"],
+    explanation: "Le indicazioni ISS basate sulle Linee guida CREA prevedono colazione, pranzo e cena, più due spuntini, senza saltare i pasti.",
+    source: "iss",
+  },
+  {
+    id: "q17",
+    text: "Con quale frequenza si consiglia di consumare i dolci?",
+    options: ["In modo occasionale, non ogni giorno", "Dopo ogni pasto", "Più volte al giorno", "Ogni giorno, purché a colazione"],
+    explanation: "Le indicazioni ISS basate sulle Linee guida CREA raccomandano di non mangiare dolciumi tutti i giorni, ma solo ogni tanto.",
+    source: "iss",
+  },
+  {
+    id: "q18",
+    text: "Cosa indicano le Linee guida CREA 2018 sulle bevande alcoliche?",
+    options: ["Non sono consigliate", "Un bicchiere di vino a ogni pasto fa bene", "Sono consigliate dopo l'allenamento", "Possono sostituire l'acqua"],
+    explanation: "Le Linee guida per una sana alimentazione 2018 non consigliano il consumo di bevande alcoliche.",
+    source: "crea",
+  },
+];

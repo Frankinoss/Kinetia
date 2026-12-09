@@ -77,3 +77,17 @@ progress { width: 100%; height: 14px; }
 .summary { padding: 16px; border-radius: 12px; background: #e3e8fb; }
 .summary h2 { margin-top: 0; }
 .summary u1 { margin: 0 0 8px; padding-left: 20px; }
+
+
+.quiz { display: flex; flex-direction: column; gap: 12px; }
+.quiz-progress { margin: 0; font-weight: 600; }
+.quiz-question { margin: 0; font-size: 1.25rem; }
+.quiz-options { display: flex; flex-direction: column; gap: 8px; }
+.quiz-option { text-align: left; background: #1a1a2e; }
+.quiz-option:disabled { background: #6b6f8a; }
+.btn.quiz-correct:disabled { background: #1b7a3a; }
+.btn.quiz-wrong:disabled { background: #b3261e; }
+.quiz-feedback { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 12px; background: #e3e8fb; }
+.quiz-feedback p { margin: 0; }
+.quiz-outcome { font-weight: 700; }
+.quiz-source { font-size: 0.875rem; }
