@@ -13,7 +13,7 @@ export function createQuizRound({ questions, onAnswer, isOver, onDone }) {
     const root = html(`<div class="quiz-round"></div>`);
 
     function showQuestion() {
-        const q = questoins[index];
+        const q = questions[index];
         const card = html(`
       <div class="quiz">
         <p class="quiz-progress">Domanda ${index + 1}/${questions.length}</p>
@@ -47,7 +47,7 @@ export function createQuizRound({ questions, onAnswer, isOver, onDone }) {
             if (chosen.isCorrect) correct++;
 
             const extra = onAnswer?.(chosen.isCorrect) ?? "";   //l'effetto lo decide chi usa il componente (monete, danno)
-            const finished = index + 1 >= questions.length || isOver?.() === trueMì;
+            const finished = index + 1 >= questions.length || isOver?.() === true;
 
             //esito + spiegazione + fonte.
             feedback.hidden = false;
@@ -71,7 +71,7 @@ export function createQuizRound({ questions, onAnswer, isOver, onDone }) {
         });
     });
 
-    root.replaceChild(card);
+    root.replaceChildren(card);
     }
 
     showQuestion();

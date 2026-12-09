@@ -87,7 +87,7 @@ export function renderBoss(stage) {
         questions: drawPrepared(cfg.quizQuestions),
         onAnswer(isCorrect) {
             const dmg = damageForAnswer(isCorrect);
-            if (dmg === 0) return "",
+            if (dmg === 0) return "";
             boss.hit(dmg);
             updateHp(`Risposta: -${dmg} PV`);
             return `Danno al boss: -${dmg}`;
@@ -133,7 +133,7 @@ export function renderBoss(stage) {
   // Solo DEV_MODE: salta la fase squat con 6 ripetizioni da 80 (danno applicato come nel gioco vero).
   simulateBtn?.addEventListener("click", () => {
     const scores = Array(cfg.squatReps).fill(80);
-    scores.forEach(applayRepDamage);
+    scores.forEach(applyRepDamage);
     squat.finishWith(scores);
   });
 
