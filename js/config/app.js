@@ -10,8 +10,7 @@ export const DEFAULT_STATE = {
     unlockedStage: 1,
 };
 
-//true = mostra i pulsanti di prova (simula risultati). 
-//METTERE false PRIMA DELLA DEMO.
-
-export const DEV_MODE = true;
+// Modalità sviluppo: si attiva aprendo l'app con ?dev=1 (es. http://localhost:8000/?dev=1).
+// Mostra i pulsanti di simulazione e le misure di collaudo. Senza il parametro
+export const DEV_MODE = new URLSearchParams(location.search).has("dev");
 
