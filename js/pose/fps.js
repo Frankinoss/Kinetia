@@ -5,3 +5,20 @@ export function computeFps(times) {
     if (elapsed <= 0) return 0;
     return Math.round(((times.length -1) * 1000) / elapsed);
 }
+
+// Statistiche sui FPS per il collaudo: minimo e media, ignorando i primi fotogrammi.
+export function createFpsStats(warmupFrames = 30) {
+  let frames = 0, sum = 0, count = 0, min = Infinity;
+
+  function summary() {
+    return { min: count ? min : null, average: count ? Math.round(sum / count) : null, samples: count };
+  }
+
+  return {
+    add(fps) {
+      frames++;
+      if (frames > warmupFrames) { sum += fps; count++; min = Math.min(min, fps); }
+      return summary();
+    },
+  };
+}

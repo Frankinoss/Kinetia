@@ -41,3 +41,8 @@ async function createDetector(){
         },
     };
 }
+
+// Avvia in anticipo il download di libreria e modello, senza accendere la fotocamera
+export function preloadPoseDetector() {
+  loadPoseDetector().catch(() => {});
+}
