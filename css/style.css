@@ -41,7 +41,7 @@ progress { width: 100%; height: 14px; }
   display: flex; flex-direction: column; align-items: center;
   transform: translateX(calc(var(--shift) * 56px)); /*zig-zag*/
 }
-.node-caption { font-size: 0.875rem; }
+.node-caption { font-size: 1rem; }
 
 .node {
   width: 72px; height: 72px; font-size: 1.72rem;
@@ -70,7 +70,7 @@ progress { width: 100%; height: 14px; }
 
 .status { padding: 12px; border-radius: 8px; background: #e3e8fb; color: #1a1a2e; }
 
-.dev-info { font-family: monospace; font-size: 0.875rem; }
+.dev-info { font-family: monospace; font-size: 1rem; }
 
 .counter { font-size: 1.5rem; font-weight: 700; margin: 0;}
 .message { font-size: 1.125rem; margin: 0; }
@@ -90,7 +90,7 @@ progress { width: 100%; height: 14px; }
 .quiz-feedback { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 12px; background: #e3e8fb; }
 .quiz-feedback p { margin: 0; }
 .quiz-outcome { font-weight: 700; }
-.quiz-source { font-size: 0.875rem; }
+.quiz-source { font-size: 1rem; }
 
 .squat-session { display: flex; flex-direction: column; gap: 16px; }
 .boss-hp { display: flex; flex-direction: colummn; gap: 6px; }
