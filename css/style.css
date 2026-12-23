@@ -1,98 +1,221 @@
+/* ===== Kinetia: stile medievale giocoso ===== */
+
+:root {
+  --parchment: #f0e0bb;
+  --cream: #fff7e3;
+  --ink: #2b1d12;
+  --brown: #6b4423;
+  --brown-dark: #3a2412;
+  --bordeaux: #7a1f2b;
+  --green: #2f5d3a;
+  --gold: #c8932d;
+  --font-title: "Cinzel", Georgia, "Times New Roman", serif; /* titoli: se non si carica, ripiega su Georgia */
+  --font-body: Georgia, "Noto Serif", serif;                   /* testi: font di sistema, nessun download */
+}
+
 * { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  font-size: 16px;
-  line-height: 1.5;
-  color: #1a1a2e;
-  background: #f4f6fb;
-}
-
-#app { max-width: 480px; margin: 0 auto; padding: 16px; }
-
-.screen { display: flex; flex-direction: column; gap: 16px; }
-h1 { font-size: 1.75rem; margin: 0; }
-p { margin: 0; }
-.stats { font-weight: 600; }
-.check { display: flex; gap: 8px; align-items: center; }
-.check input { width: 22px; height: 22px; }
-
-.btn {
-  padding: 14px 16px;
-  font-size: 1rem;
-  font-weight: 600;
-  border: 0;
-  border-radius: 12px;
-  color: #fff;
-  background: #3a4de0;
-  cursor: pointer;
-}
-.btn:disabled { background: #6b6f8a; cursor: not-allowed; }
-.btn-secondary { background: #1a1a2e; }
-.btn-danger { background: #b3261e; }
-
-
-.topbar { display: flex; flex-direction: column; gap: 8px; }
-progress { width: 100%; height: 14px; }
-
-.path {display: flex; flex-direction: column; gap: 12px; padding: 8px 0; }
-.node.row {
-  display: flex; flex-direction: column; align-items: center;
-  transform: translateX(calc(var(--shift) * 56px)); /*zig-zag*/
-}
-.node-caption { font-size: 1rem; }
-
-.node {
-  width: 72px; height: 72px; font-size: 1.72rem;
-  border: 4px solid transparent; border-radius: 50%; cursor: pointer;
-}
-.node-completed { background: #1b7a3a; }
-.node-current {background: #3a4de0; box-shadow: 0 0 0 6px #c7ccf7;  }
-.node-locked    { background: #d9dcea; cursor: not-allowed; }
-.node-boss      { border-color: #b3261e; }
-
 [hidden] { display: none !important; } /* fa valere "hidden" anche su elementi con display proprio */
 
-.camera-panel { display: flex; flex-direction: column; gap: 12px; }
-.camera-panel ul { margin: 0; padding-left: 20px; }
+/* ---------- Pagina ---------- */
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  background-color: var(--parchment);
+  /* Due macchie di luce e ombra leggere: effetto pergamena, solo CSS */
+  background-image:
+    radial-gradient(circle at 20% 8%, rgba(255, 255, 255, 0.35), transparent 40%),
+    radial-gradient(circle at 80% 92%, rgba(120, 80, 30, 0.15), transparent 45%);
+  background-attachment: fixed;
+}
+#app { max-width: 480px; margin: 0 auto; padding: 16px; }
+.screen { display: flex; flex-direction: column; gap: 16px; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 20px; }
 
-.video-box { position: relative; background: #000; border-radius: 12px; overflow: hidden;}
-.video-box video { display: block; width: 100%;}
+/* ---------- Titoli ---------- */
+/* h1 = banner: nastro bordeaux con la coda a V e filetti dorati */
+h1 {
+  margin: 0;
+  padding: 10px 32px;
+  font-family: var(--font-title);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+  overflow-wrap: anywhere;
+  color: var(--cream);
+  background-color: var(--bordeaux);
+  border-top: 3px solid var(--gold);
+  border-bottom: 3px solid var(--gold);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 16px) 50%, 100% 100%, 0 100%, 16px 50%);
+}
+h2 { margin: 0 0 8px; font-family: var(--font-title); font-size: 1.25rem; color: var(--bordeaux); }
+
+/* ---------- Carte: bordo marrone spesso su fondo crema ---------- */
+.topbar, .summary, .quiz, .boss-hp, .camera-panel #instructions {
+  padding: 14px 16px;
+  background: var(--cream);
+  border: 3px solid var(--brown);
+  border-radius: 14px;
+  box-shadow: 0 4px 0 var(--brown);
+}
+.status {
+  padding: 12px;
+  background: #e8dcc0;
+  border: 2px solid var(--brown);
+  border-radius: 10px;
+}
+.error {
+  padding: 12px;
+  background: #f8d9d4;
+  color: #6e1410;
+  border: 2px solid #8c1d18;
+  border-radius: 10px;
+}
+
+/* ---------- Pulsanti ---------- */
+.btn {
+  --btn-bg: var(--green);
+  --btn-edge: #1b3a23;
+  min-height: 48px;
+  padding: 12px 16px;
+  font-family: var(--font-title);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--cream);
+  background: var(--btn-bg);
+  border: 3px solid var(--btn-edge);
+  border-radius: 12px;
+  box-shadow: 0 4px 0 var(--btn-edge);
+  cursor: pointer;
+}
+.btn:hover:not(:disabled) { filter: brightness(1.1); }
+.btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--btn-edge); }
+.btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.btn-secondary { --btn-bg: #5b3a1f; --btn-edge: #3a2412; }
+.btn-danger { --btn-bg: #8c1d18; --btn-edge: #5a100d; }
+.btn:disabled { background: #7a6a58; border-color: #4f4336; box-shadow: 0 4px 0 #4f4336; cursor: not-allowed; }
+
+/* ---------- Avvertenza, statistiche, barre ---------- */
+.check { display: flex; gap: 10px; align-items: center; }
+.check input { width: 24px; height: 24px; accent-color: var(--green); }
+.stats { font-weight: 700; }
+.topbar { display: flex; flex-direction: column; gap: 8px; }
+
+progress {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 18px;
+  overflow: hidden;
+  background: #e8dcc0;
+  border: 3px solid var(--brown);
+  border-radius: 10px;
+}
+progress::-webkit-progress-bar { background: #e8dcc0; }
+progress::-webkit-progress-value { background: var(--gold); }
+progress::-moz-progress-bar { background: var(--gold); }
+
+/* ---------- Mappa: tappe a forma di scudo ---------- */
+.path { display: flex; flex-direction: column; gap: 14px; padding: 8px 0 4px; }
+
+.node-row {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  transform: translateX(calc(var(--shift) * 56px));            /* zig-zag */
+  filter: drop-shadow(0 3px 0 rgba(58, 36, 18, 0.45));          /* ombra che segue la forma dello scudo */
+}
+.node-row-current { filter: drop-shadow(0 0 10px rgba(200, 147, 45, 0.95)); } /* alone dorato sulla tappa da fare */
+.node-caption { font-family: var(--font-title); font-weight: 700; font-size: 1rem; }
+
+.node {
+  --shield: polygon(0 0, 100% 0, 100% 58%, 50% 100%, 0 58%);
+  --fill: var(--cream);
+  position: relative;
+  display: grid; place-items: center;
+  width: 76px; height: 88px;
+  padding: 0 0 14px;                 /* sposta l'icona verso la parte larga dello scudo */
+  font-size: 1.75rem;
+  color: var(--cream);
+  background: var(--brown-dark);     /* diventa il "bordo" dello scudo */
+  border: 0;
+  clip-path: var(--shield);
+  cursor: pointer;
+}
+.node::before {                      /* riempimento interno, un po' più piccolo: crea il bordo */
+  content: "";
+  position: absolute; inset: 5px;
+  background: var(--fill);
+  clip-path: var(--shield);
+  z-index: -1;
+}
+.node-completed { --fill: var(--green); }
+.node-current { --fill: var(--gold); }
+.node-locked { --fill: #cdbf9f; cursor: not-allowed; }
+.node-boss { width: 90px; height: 104px; background: #4a0f18; } /* boss: scudo più grande, bordo bordeaux scuro */
+
+@media (prefers-reduced-motion: no-preference) {
+  .node-row-current .node { animation: bob 1.6s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(-4px); } }
+}
+
+/* ---------- Fotocamera ---------- */
+.camera-panel, .squat-session { display: flex; flex-direction: column; gap: 16px; }
+.video-box {
+  position: relative;
+  overflow: hidden;
+  background: #000;
+  border: 4px solid var(--brown);
+  border-radius: 12px;
+}
+.video-box video { display: block; width: 100%; }
 .video-box canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* Video e scheletro vanno specchiati insieme, altrimenti non combaciano. */
 .video-box video, .video-box canvas { transform: scaleX(-1); }
+.dev-info { font-family: monospace; font-size: 1rem; color: var(--brown); }
 
-.error {
-  padding: 12px; border-radius: 8px;
-  background: #fde8e7; color: #8a1c14;   /* contrasto sopra 4,5:1 */
-}
-
-.status { padding: 12px; border-radius: 8px; background: #e3e8fb; color: #1a1a2e; }
-
-.dev-info { font-family: monospace; font-size: 1rem; }
-
-.counter { font-size: 1.5rem; font-weight: 700; margin: 0;}
+/* ---------- Sessione di squat ---------- */
+.counter { font-family: var(--font-title); font-size: 1.5rem; font-weight: 700; margin: 0; }
 .message { font-size: 1.125rem; margin: 0; }
-.summary { padding: 16px; border-radius: 12px; background: #e3e8fb; }
-.summary h2 { margin-top: 0; }
-.summary u1 { margin: 0 0 8px; padding-left: 20px; }
 
-
+/* ---------- Quiz ---------- */
 .quiz { display: flex; flex-direction: column; gap: 12px; }
-.quiz-progress { margin: 0; font-weight: 600; }
-.quiz-question { margin: 0; font-size: 1.25rem; }
-.quiz-options { display: flex; flex-direction: column; gap: 8px; }
-.quiz-option { text-align: left; background: #1a1a2e; }
-.quiz-option:disabled { background: #6b6f8a; }
-.btn.quiz-correct:disabled { background: #1b7a3a; }
-.btn.quiz-wrong:disabled { background: #b3261e; }
-.quiz-feedback { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 12px; background: #e3e8fb; }
+.quiz-progress { margin: 0; font-family: var(--font-title); font-weight: 700; }
+.quiz-question { margin: 0; font-family: var(--font-body); font-size: 1.25rem; color: var(--ink); }
+.quiz-options { display: flex; flex-direction: column; gap: 10px; }
+
+.quiz-option {
+  --btn-bg: var(--cream);
+  --btn-edge: var(--brown);
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-align: left;
+  color: var(--ink);
+}
+.quiz-option:disabled { background: #e8dcc0; color: var(--ink); border-color: var(--brown); box-shadow: 0 4px 0 var(--brown); }
+.btn.quiz-correct:disabled { background: var(--green); color: var(--cream); border-color: #1b3a23; box-shadow: 0 4px 0 #1b3a23; }
+.btn.quiz-wrong:disabled { background: #8c1d18; color: var(--cream); border-color: #5a100d; box-shadow: 0 4px 0 #5a100d; }
+
+.quiz-feedback {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 12px;
+  background: var(--parchment);
+  border: 2px solid var(--brown);
+  border-radius: 10px;
+}
 .quiz-feedback p { margin: 0; }
 .quiz-outcome { font-weight: 700; }
-.quiz-source { font-size: 1rem; }
+.quiz-source { font-size: 1rem; font-style: italic; }
 
-.squat-session { display: flex; flex-direction: column; gap: 16px; }
-.boss-hp { display: flex; flex-direction: colummn; gap: 6px; }
-.boss-hp-text { margin: 0; font-weight: 700; }
+/* ---------- Riepilogo e boss ---------- */
+.summary h2 { margin-top: 0; }
+.boss-hp { display: flex; flex-direction: column; gap: 6px; }
+.boss-hp-text { margin: 0; font-family: var(--font-title); font-weight: 700; }
+.boss-hp progress::-webkit-progress-value { background: #a3261c; } /* vita del boss: rossa */
+.boss-hp progress::-moz-progress-bar { background: #a3261c; }
 .boss-hit { margin: 0; min-height: 1.5em; }
