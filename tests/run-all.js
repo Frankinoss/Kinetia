@@ -10,6 +10,7 @@ const SUITES = [
   { name: "boss", expected: 9 },
   { name: "camera", expected: 3 },
   { name: "release", expected: 5 },
+  { name: "stages", expected: 7 },
 ];
 
 export async function runAll() {

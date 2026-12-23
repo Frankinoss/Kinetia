@@ -36,9 +36,9 @@ function rulesTests() {
     });
 
     test("tappa normale: soglia 400, sotto soglia 0 monete", () => {
-        equal(coinsForStage(1, 399), 0);
-        equal(coinsForStage(1, 400), 20);
-        equal(coinsForStage(1, 1000), 50);
+        equal(coinsForStage(3, 399), 0);
+        equal(coinsForStage(3, 400), 20);
+        equal(coinsForStage(3, 1000), 50);
     });
 
     test("eccezione sulla tappa 2: soglia 450", () => {

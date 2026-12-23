@@ -32,3 +32,9 @@ import { BOSS_CONFIG, BOSS_NAMES } from "../config/boss.js";
     return BOSS_NAMES[(order - 1) % BOSS_NAMES.length];
  }
  
+// Punti vita del boss: il 70% (hpRatio) del danno massimo ottenibile con questo numero di squat più il quiz.
+// 6 squat → 70 PV, 15 squat → 133 PV, 20 squat → 168 PV.
+export function bossHpFor(squatReps, cfg = BOSS_CONFIG) {
+  const maxDamage = squatReps * damageForRep(100, cfg) + cfg.quizQuestions * damageForAnswer(true, cfg);
+  return Math.round(maxDamage * cfg.hpRatio);
+}

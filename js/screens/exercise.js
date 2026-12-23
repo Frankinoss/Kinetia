@@ -6,9 +6,11 @@ import { completeStage } from "../game/engine.js";
 import { getStageRule } from "../game/rules.js";
 import { SESSION_CONFIG } from "../config/session.js";
 import { DEV_MODE } from "../config/app.js";
+import { squatRepsForStage } from "../game/stageReps.js";
 
 export function renderExercise(stage) {
-  const { targetReps, countdownSeconds } = SESSION_CONFIG;
+  const { countdownSeconds } = SESSION_CONFIG;
+  const targetReps = squatRepsForStage(stage); // ripetizioni di questa tappa
 
   const screen = html(`
     <section class="screen">
@@ -49,7 +51,7 @@ export function renderExercise(stage) {
   const squat = createSquatSession({ targetReps, countdownSeconds, onFinish: showSummary });
   screen.querySelector("#slot").append(squat);
 
-  simulateBtn?.addEventListener("click", () => squat.finishWith(Array(10).fill(90))); // solo DEV_MODE, senza webcam
+  simulateBtn?.addEventListener("click", () => squat.finishWith(Array(targetReps).fill(90))); // solo DEV_MODE, senza webcam
   screen.querySelector("#back").addEventListener("click", () => navigate("home"));
   screen.onLeave = squat.onLeave;
 

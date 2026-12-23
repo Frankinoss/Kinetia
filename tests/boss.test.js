@@ -4,6 +4,8 @@ import { drawPrepared } from "../js/quiz/bank.js";
 import { getState, updateState, resetState } from "../js/storage.js";
 import { BOSS_CONFIG, BOSS_NAMES } from "../js/config/boss.js";
 import { BOSS_EVERY } from "../js/config/game.js";
+import { bossHpFor } from "../js/boss/boss.js";
+import { BOSS_REPS } from "../js/config/stages.js";
 
 let ok = 0, ko = 0;
 function test(name, fn) {
@@ -41,13 +43,15 @@ export function run() {
     equal(b.isDefeated(), true);
   });
 
-  test("il boss è battibile con la configurazione attuale", () => {
-    const maxDamage = BOSS_CONFIG.squatReps * damageForRep(100) + BOSS_CONFIG.quizQuestions * damageForAnswer(true);
-    equal(maxDamage >= BOSS_CONFIG.hp, true);
+  test("il boss è battibile con la configurazione attuale (per ogni boss)", () => {
+    for (const reps of Object.values(BOSS_REPS)) {
+      const maxDamage = reps * damageForRep(100) + BOSS_CONFIG.quizQuestions * damageForAnswer(true);
+      equal(bossHpFor(reps) <= maxDamage, true);
+    }
   });
 
   test("scenario: 6 squat perfetti non bastano, poi 2 risposte giuste sì (70 PV)", () => {
-    const b = createBoss(BOSS_CONFIG.hp);
+    const b = createBoss(bossHpFor(BOSS_CONFIG.squatReps));
     for (let i = 0; i < BOSS_CONFIG.squatReps; i++) b.hit(damageForRep(100));
     equal(b.getHp(), 10);
     equal(b.isDefeated(), false);

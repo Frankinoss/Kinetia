@@ -1,3 +1,4 @@
+import { EXERCISE_REPS, EXERCISE_PASS_RATIO } from "../config/stages.js";
 import {
       BOSS_EVERY, STAGE_RULE, BOSS_RULE, STAGE_OVERRIDES,
   XP_PER_100_POINTS, XP_THRESHOLDS, QUIZ_COINS_PER_CORRECT,
@@ -18,10 +19,17 @@ export function isBossStage(stage) {
     return stage > 0 && stage % BOSS_EVERY === 0;
 }
 
-//regola valita per una tappa: base (normale o boss) + eventuali eccezioni.
+// Regola valida per una tappa: base (normale o boss) + eventuali eccezioni.
 export function getStageRule(stage) {
-    const base =isBossStage(stage) ? BOSS_RULE : STAGE_RULE;
-    return {...base, ...(STAGE_OVERRIDES[stage] ?? {})};
+  const base = isBossStage(stage) ? BOSS_RULE : STAGE_RULE;
+  const rule = { ...base, ...(STAGE_OVERRIDES[stage] ?? {}) };
+
+  // Tappe di squat con ripetizioni proprie: la soglia è una quota del punteggio massimo,
+  // a meno che STAGE_OVERRIDES non la fissi a mano.
+  if (EXERCISE_REPS[stage] && STAGE_OVERRIDES[stage]?.minScore === undefined) {
+    rule.minScore = Math.round(EXERCISE_REPS[stage] * 100 * EXERCISE_PASS_RATIO);
+  }
+  return rule;
 }
 
 export function isStagePassed(stage, score) {

@@ -3,16 +3,18 @@ import { navigate } from "../router.js";
 import { createSquatSession } from "../components/squatSession.js";
 import {createQuizRound } from "../components/quizRound.js";
 import { drawPrepared } from "../quiz/bank.js";
-import { createBoss, damageForRep, damageForAnswer, bossNameForStage } from "../boss/boss.js";
+import { createBoss, damageForRep, damageForAnswer, bossNameForStage, bossHpFor } from "../boss/boss.js";
 import { completeBossStage } from "../game/engine.js";
 import { BOSS_CONFIG } from "../config/boss.js";
 import { SESSION_CONFIG } from "../config/session.js";
 import { PATH_LENGTH } from "../config/game.js";
 import { DEV_MODE } from "../config/app.js";
+import { squatRepsForStage } from "../game/stageReps.js";
 
 export function renderBoss(stage) {
     const cfg = BOSS_CONFIG;
-    const boss = createBoss(cfg.hp);
+    const squatReps = squatRepsForStage(stage); // 15 o 20, in base al boss
+    const boss = createBoss(bossHpFor(squatReps));
     let repScores = []; //punteggi degli squat
     let correct = 0;    //risposte corrette del quiz
     let ended = false;  //il riepilogo si assegna una sola volta
@@ -31,7 +33,7 @@ export function renderBoss(stage) {
       <div id="intro">
         <p>Per sconfiggerlo devi azzerare i suoi punti vita:</p>
         <ul>
-          <li>Prima ${cfg.squatReps} squat: ognuno toglie fino a ${cfg.damagePer100Points} PV, in base alla qualità.</li>
+          <li>Prima ${squatReps} squat: ognuno toglie fino a ${cfg.damagePer100Points} PV, in base alla qualità.</li>
           <li>Poi ${cfg.quizQuestions} domande sull'alimentazione: ogni risposta corretta toglie ${cfg.damagePerCorrect} PV.</li>
         </ul>
         <button class="btn" id="begin">Inizia la sfida</button>
@@ -67,7 +69,7 @@ export function renderBoss(stage) {
   // -- Fase 1: squat --
   function startSquatPhase() {
     squat = createSquatSession({
-        targetReps: cfg.squatReps, 
+        targetReps: squatReps, 
         countdownSeconds: SESSION_CONFIG.countdownSeconds,
         onRep: (rep) => { applayRepDamage(rep.score); return boss.isDefeated(); }, //finisce subito se il boss cade
         onFinish: (scores) => {
@@ -132,7 +134,7 @@ export function renderBoss(stage) {
 
   // Solo DEV_MODE: salta la fase squat con 6 ripetizioni da 80 (danno applicato come nel gioco vero).
   simulateBtn?.addEventListener("click", () => {
-    const scores = Array(cfg.squatReps).fill(80);
+    const scores = Array(squatReps).fill(80);
     scores.forEach(applyRepDamage);
     squat.finishWith(scores);
   });
