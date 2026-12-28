@@ -92,7 +92,10 @@ export function createCameraPanel({ onPose, onReady, onStop } = {}) {
       video,
       canvas,
       onResult: handleResult,
-      onError: () => setStatus(POSE_LOAD_ERROR),
+            onError: (errore) => {
+        console.error(errore);
+        setStatus(POSE_LOAD_ERROR);
+      },
     });
     try {
       await tracker.start();

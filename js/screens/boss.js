@@ -71,7 +71,7 @@ export function renderBoss(stage) {
     squat = createSquatSession({
         targetReps: squatReps, 
         countdownSeconds: SESSION_CONFIG.countdownSeconds,
-        onRep: (rep) => { applayRepDamage(rep.score); return boss.isDefeated(); }, //finisce subito se il boss cade
+        onRep: (rep) => { applyRepDamage(rep.score); return boss.isDefeated(); }, //finisce subito se il boss cade
         onFinish: (scores) => {
             repScores = scores;
             squat.hidden = true;
